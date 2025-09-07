@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> Khushabu ji aapke ke liye pyaraxhfjgjgigogogogohohohogog Love Letter </title>
+  <style>
+    :root{
+      --bg:#0f0f1a;
+      --card:#17172a;
+      --soft:#22223b;
+      --accent:#ff4d6d;
+      --accent-2:#ffd166;
+      --accent-3:#a78bfa;
+      --text:#f6f6f9;
+      --muted:#c9c9d1;
+      --glass:rgba(255,255,255,.06);
+    }
+    *{box-sizing:border-box; margin:0; padding:0;}
+    body{
+      margin:0; 
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--text); 
+      background: radial-gradient(1200px 700px at 80% -10%, #2a2235, transparent),
+                 radial-gradient(1000px 500px at -10% 20%, #1c2235, transparent),
+                 var(--bg);
+      min-height:100dvh; 
+      display:flex; 
+      align-items:center; 
+      justify-content:center; 
+      padding:24px;
+      overflow-x: hidden;
+    }
+    .container{ 
+      max-width:980px; 
+      width:100%; 
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    /* Header */
+    .hero{ 
+      position:relative; 
+      padding:28px; 
+      border-radius:24px; 
+      background:linear-gradient(135deg, rgba(255,77,109,.14), rgba(255,209,102,.08), rgba(167, 139, 250, 0.1)); 
+      overflow:hidden; 
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      animation: slideInFromTop 0.8s ease-out;
+    }
+    .title{ 
+      font-size: clamp(28px, 5vw, 44px); 
+      margin:0; 
+      line-height:1.12; 
+      letter-spacing:.5px; 
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: titlePulse 4s infinite ease-in-out;
+    }
+    .subtitle{ 
+      margin:8px 0 0; 
+      color:var(--muted); 
+      font-size: clamp(14px, 2.2vw, 18px); 
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    /* Floating hearts */
+    .floaters{ 
+      position:absolute; 
+      inset:0; 
+      pointer-events:none; 
+      z-index: 1;
+    }
+    .heart{ 
+      position:absolute; 
+      opacity:.35; 
+      animation: rise 12s linear infinite; 
+      z-index: 1;
+    }
+    .heart svg{ 
+      filter: drop-shadow(0 2px 8px rgba(255,77,109,.35)); 
+    }
+    @keyframes rise{
+      from{ transform: translateY(40px) scale(.8) rotate(0deg); }
+      to{ transform: translateY(-420px) scale(1.2) rotate(12deg); }
+    }
+
+    /* Card */
+    .card{ 
+      margin-top:18px; 
+      background:linear-gradient(180deg, var(--glass), rgba(0,0,0,.12)); 
+      border:1px solid rgba(255,255,255,.08); 
+      border-radius:22px; 
+      padding:22px; 
+      backdrop-filter: blur(8px);
+      animation: fadeInUp 1s ease-out;
+    }
+
+    /* Tabs */
+    .tabs{ 
+      display:flex; 
+      gap:10px; 
+      flex-wrap:wrap; 
+      margin:6px 0 14px; 
+    }
+    .tab-btn{ 
+      border:none; 
+      background:rgba(255,255,255,.06); 
+      color:var(--text); 
+      padding:10px 14px; 
+      border-radius:999px; 
+      cursor:pointer; 
+      font-weight:600; 
+      letter-spacing:.2px; 
+      transition: all 0.3s ease;
+    }
+    .tab-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .tab-btn[aria-selected="true"]{ 
+      background:var(--accent); 
+      color:white; 
+      box-shadow: 0 6px 16px rgba(255,77,109,.35);
+      animation: pulse 2s infinite;
+    }
+
+    .panel{ 
+      display:none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .panel.active{ 
+      display:block; 
+      opacity: 1;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    /* Letter body */
+    .letter{ 
+      background:var(--card); 
+      border:1px solid rgba(255,255,255,.06); 
+      border-radius:18px; 
+      padding:24px; 
+      line-height:1.85; 
+      font-size:18px; 
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+      animation: letterReveal 1.2s ease-out;
+    }
+    .salute{ 
+      font-weight:700; 
+      font-size:20px; 
+      margin-bottom:10px; 
+      color: var(--accent-2);
+    }
+    .sign{ 
+      margin-top:16px; 
+      font-weight:700; 
+    }
+    .meta{ 
+      color:var(--muted); 
+      font-size:14px; 
+      margin-top:8px; 
+    }
+
+    /* Quote style */
+    .quote{ 
+      border-left:4px solid var(--accent); 
+      padding:12px 16px; 
+      background:rgba(255,77,109,.08); 
+      border-radius:12px; 
+      margin: 16px 0;
+      animation: highlight 1s ease-out;
+    }
+
+    /* Mini gallery */
+    .gallery{ 
+      display:grid; 
+      grid-template-columns: repeat(3, 1fr); 
+      gap:12px; 
+      margin-top:14px; 
+    }
+    .tile{ 
+      position:relative; 
+      aspect-ratio:1.1/1; 
+      border-radius:16px; 
+      overflow:hidden; 
+      background:linear-gradient(135deg, #2b2230, #1b1f2e); 
+      border:1px solid rgba(255,255,255,.06);
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+    .tile:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .tile svg{ 
+      position:absolute; 
+      inset:0; 
+      width:100%; 
+      height:100%; 
+    }
+    .tile .emoji{ 
+      position:absolute; 
+      bottom:8px; 
+      right:10px; 
+      font-size:22px; 
+      z-index: 2;
+    }
+
+    /* Actions */
+    .actions{ 
+      display:flex; 
+      gap:12px; 
+      flex-wrap:wrap; 
+      margin-top:14px; 
+    }
+    .btn{ 
+      border:none; 
+      background:var(--accent); 
+      color:#fff; 
+      padding:12px 18px; 
+      border-radius:12px; 
+      cursor:pointer; 
+      font-weight:700; 
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255,77,109,.4);
+    }
+    .ghost{ 
+      background:transparent; 
+      border:1px solid rgba(255,255,255,.18); 
+    }
+    .ghost:hover {
+      background: rgba(255,255,255,.1);
+      box-shadow: 0 8px 20px rgba(255,255,255,.15);
+    }
+
+    /* Footer note */
+    .note{ 
+      color:var(--muted); 
+      font-size:13px; 
+      margin-top:8px; 
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes fadeInUp {
+      from { 
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes slideInFromTop {
+      from { 
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes titlePulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(255, 77, 109, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+    }
+    
+    @keyframes letterReveal {
+      from { 
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes highlight {
+      0% { background: rgba(255,77,109,.02); }
+      50% { background: rgba(255,77,109,.15); }
+      100% { background: rgba(255,77,109,.08); }
+    }
+    
+    /* Sparkle effect */
+    .sparkle {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkle 1s forwards;
+      z-index: 10;
+    }
+    
+    @keyframes sparkle {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1);
+      }
+    }
+    
+    /* Background particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(45deg, var(--accent), var(--accent-3));
+      opacity: 0.3;
+      animation: float 20s infinite linear;
+    }
+    
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+      }
+    }
+    
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+      }
+      .container {
+        max-width: 100%;
+        box-shadow: none;
+      }
+      .hero {
+        background: white;
+        color: black;
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        background: white;
+      }
+      .letter {
+        background: white;
+        color: black;
+        border: 1px solid #ccc;
+      }
+      .btn, .tab-btn {
+        display: none;
+      }
+      .floaters, .particles {
+        display: none;
+      }
+    }
+
+    @media (max-width:640px){ 
+      .gallery{ 
+        grid-template-columns: repeat(2, 1fr); 
+      } 
+      .tabs {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background particles -->
+  <div class="particles" id="particles"></div>
+  
+  <div class="container">
+    <section class="hero">
+      <h1 class="title">💌 Khushabu ji ke liye Romantic Love Letter</h1>
+      <p class="subtitle">Respectful • Shayari • Emojis • SVG Drawings • Printable</p>
+
+      <!-- Floating SVG hearts (drawings) -->
+      <div class="floaters" aria-hidden="true">
+        <!-- Hearts will be generated by JavaScript -->
+      </div>
+    </section>
+
+    <section class="card" role="region" aria-label="Tabs">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn" id="tab1" role="tab" aria-controls="panel1" aria-selected="true">📜 Letter (Unique + Respectful)</button>
+        <button class="tab-btn" id="tab2" role="tab" aria-controls="panel2" aria-selected="false">📝 Short Shayari Message</button>
+        <button class="tab-btn" id="tab3" role="tab" aria-controls="panel3" aria-selected="false">🖼️ Mini Gallery</button>
+      </div>
+
+      <!-- Panel 1: Full Letter -->
+      <div id="panel1" class="panel active" role="tabpanel" aria-labelledby="tab1">
+        <div class="letter">
+          <div class="salute">प्रिय Khushabu ji, 🌸</div>
+          <p>
+           aapki गली से गुज़रता हूँ बस इस उम्मीद में — शायद आज आपकी एक झलक मिल जाए।
+            आपकी मुस्कान… जैसे फूलों पर से गुज़रती सुबह की हवा; और आपका नाम…
+            जैसे ख़ुशबू से महका हुआ एक गीत।
+          </p>
+          <p>
+            हम कभी मिले नहीं, न ही अभी तक बात करने की हिम्मत जुटा पाया हूँ,
+            पर दूर से देखे हुए आपके पल मेरे दिन की सबसे प्यारी याद बन गए हैं।
+          </p>
+          <div class="quote">
+            "आप मेरी ज़िंदगी की वो महकती दुआ हैं — जो बिना माँगे पूरी हो जाए तो हर साँस में सुकून भर दे।" ✨
+          </div>
+          <p>
+            मैं न आपको परेशान करना चाहता हूँ, न आपके रास्ते में आना चाहता हूँ; बस इतना कहना चाहता हूँ कि
+            अगर कभी ज़िंदगी ने अवसर दिया, तो मैं आपको पूरी इज़्ज़त, सच्चाई और ख़ुशी के साथ जानने का
+            सौभाग्य पाना चाहूँगा।
+          </p>
+          <p>
+            क्या आप मुझे एक छोटा-सा मौक़ा देंगी — ताकि हम इस ख़ामोश कहानी को आपकी मरज़ी और मुस्कान के साथ
+            आगे बढ़ा सकें? 💫
+          </p>
+          <div class="sign">हमेशा आपका,<br> <strong>[आपका नाम]</strong> ✍️</div>
+          <div class="meta">📍 [स्थान] &nbsp;&nbsp; 📅 [तारीख़]</div>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="window.print()"><span>🖨️</span> Print / Save as PDF</button>
+          <button class="btn ghost" onclick="copyText('panel1')"><span>📋</span> Copy Letter</button>
+          <button class="btn ghost" onclick="sharePage()"><span>📤</span> Share</button>
+        </div>
+        <div class="note">Tip: ऊपर दिए गए <em>[आपका नाम]</em>, <em>[स्थान]</em>, और <em>[तारीख़]</em> को अपने हिसाब से बदलिए।</div>
+      </div>
+
+      <!-- Panel 2: Short Message -->
+      <div id="panel2" class="panel" role="tabpanel" aria-labelledby="tab2">
+        <div class="letter">
+          <p>
+            "<strong>Khushabu ji</strong>, मैं आपको रोज़ दूर से देखता हूँ और हर बार आपकी मुस्कान मेरे दिन को महका देती है।
+            अगर कभी मौक़ा मिले, तो क्या मैं अपने ये एहसास शालीनता से आपके सामने रख सकता हूँ? 🌷"
+          </p>
+          <ul>
+            <li>WhatsApp के लिए छोटा संस्करण: "Khushabu ji, आपकी एक मुस्कान मेरी पूरी सुबह को रोशन कर देती है. क्या हम कभी शिष्ट तरीक़े से बात कर सकते हैं? 🙂"</li>
+            <li>थोड़ा फ़िल्मी टोन: "Aap meri zindagi ki voh mehakti dua hain, jo poori ho jaye to har pal gulzar ho jaye. Kya ek mulaqat ka mauka milega? 💖"</li>
+          </ul>
+        </div>
+        <div class="actions">
+          <button class="btn ghost" onclick="copyText('panel2')"><span>📋</span> Copy Message</button>
+          <button class="btn" onclick="copyMessage('whatsapp')"><span>💬</span> Copy WhatsApp Message</button>
+        </div>
+      </div>
+
+      <!-- Panel 3: Mini Gallery (SVG drawings as images) -->
+      <div id="panel3" class="panel" role="tabpanel" aria-labelledby="tab3">
+        <div class="gallery">
+          <!-- Tile 1: Heart envelope -->
+          <div class="tile" onclick="zoomImage(this)">
+            <svg viewBox="0 0 200 200" aria-label="Love Envelope">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0" stop-color="#ff4d6d"/>
+                  <stop offset="1" stop-color="#ffd166"/>
+                </linearGradient>
+              </defs>
+              <rect x="20" y="40" width="160" height="120" rx="14" fill="url(#g1)" opacity=".85"/>
+              <path d="M20 60 L100 120 L180 60" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+              <path d="M100 120 L20 160 L180 160 Z" fill="rgba(255,255,255,.18)"/>
+              <path d="M100 92c-10-16-34-14-34 6 0 16 34 34 34 34s34-18 34-34c0-20-24-22-34-6z" fill="#fff"/>
+            </svg>
+            <div class="emoji">💌</div>
+          </div>
+
+          <!-- Tile 2: Flower -->
+          <div class="tile" onclick="zoomImage(this)">
+            <svg viewBox="0 0 200 200" aria-label="Flower">
+              <defs>
+                <radialGradient id="petal" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ffdbe6"/>
+                  <stop offset="1" stop-color="#ff4d6d"/>
+                </radialGradient>
+              </defs>
+              <circle cx="100" cy="100" r="14" fill="#ffd166"/>
+              <!-- petals -->
+              <ellipse cx="100" cy="60" rx="22" ry="32" fill="url(#petal)"/>
+              <ellipse cx="100" cy="140" rx="22" ry="32" fill="url(#petal)"/>
+              <ellipse cx="60" cy="100" rx="32" ry="22" fill="url(#petal)"/>
+              <ellipse cx="140" cy="100" rx="32" ry="22" fill="url(#petal)"/>
+              <ellipse transform="rotate(45 75 75)" cx="75" cy="75" rx="18" ry="26" fill="url(#petal)"/>
+              <ellipse transform="rotate(-45 125 75)" cx="125" cy="75" rx="18" ry="26" fill="url(#petal)"/>
+              <ellipse transform="rotate(45 75 125)" cx="75" cy="125" rx="18" ry="26" fill="url(#petal)"/>
+              <ellipse transform="rotate(-45 125 125)" cx="125" cy="125" rx="18" ry="26" fill="url(#petal)"/>
+              <rect x="96" y="140" width="8" height="36" rx="4" fill="#7ecb7a"/>
+            </svg>
+            <div class="emoji">🌸</div>
+          </div>
+
+          <!-- Tile 3: Crescent + stars -->
+          <div class="tile" onclick="zoomImage(this)">
+            <svg viewBox="0 0 200 200" aria-label="Starry Night">
+              <rect x="0" y="0" width="200" height="200" fill="#101427"/>
+              <circle cx="120" cy="80" r="40" fill="#ffd166"/>
+              <circle cx="135" cy="75" r="40" fill="#101427"/>
+              <g fill="#fff">
+                <circle cx="40" cy="40" r="2"/>
+                <circle cx="60" cy="70" r="2"/>
+                <circle cx="30" cy="120" r="2"/>
+                <circle cx="150" cy="35" r="2"/>
+                <circle cx="170" cy="120" r="2"/>
+              </g>
+              <path d="M30 160 Q100 130 170 160" stroke="#7ecb7a" stroke-width="3" fill="none"/>
+            </svg>
+            <div class="emoji">🌙</div>
+          </div>
+        </div>
+        <div class="note">ये SVG drawings हल्की-सी animation/gradient के साथ "image" जैसा look देती हैं — आप सीधे इस्तेमाल कर सकते हैं। क्लिक करके बड़ा देख सकते हैं।</div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="How to use">
+      <h3 style="margin:6px 0 10px">⚙️ इस्तेमाल कैसे करें</h3>
+      <ol>
+        <li><strong>[आपका नाम]</strong>, <strong>[स्थान]</strong>, <strong>[तारीख़]</strong> बदलें।</li>
+        <li>ऊपर tabs से <em>Letter / Short Message / Gallery</em> चुनें।</li>
+        <li>"Print / Save as PDF" से PDF बना लें या "Copy" से टेक्स्ट कॉपी करें।</li>
+        <li>Share बटन से सीधे सोशल मीडिया पर शेयर करें।</li>
+      </ol>
+    </section>
+  </div>
+
+  <script>
+    // Tabs logic
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.setAttribute('aria-selected','false'));
+        btn.setAttribute('aria-selected','true');
+        panels.forEach(p => p.classList.remove('active'));
+        panels[i].classList.add('active');
+        createSparkles(btn); // Add sparkle effect on tab change
+      })
+    });
+
+    // Copy helper
+    function copyText(panelId){
+      const node = document.getElementById(panelId);
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try{
+        document.execCommand('copy');
+        selection.removeAllRanges();
+        createSparkles(node); // Add sparkle effect on copy
+        alert('Copied! अब आप इसे WhatsApp/Message में पेस्ट कर सकते हैं.');
+      }catch(e){
+        alert('Copy नहीं हो पाया, कृपया मैन्युअली चुनकर कॉपी करें.');
+      }
+    }
+    
+    function copyMessage(type) {
+      let text;
+      if (type === 'whatsapp') {
+        text = "Khushabu ji, आपकी एक मुस्कान मेरी पूरी सुबह को रोशन कर देती है. क्या हम कभी शिष्ट तरीक़े से बात कर सकते हैं? 🙂";
+      }
+      
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Message copied to clipboard!');
+      }).catch(err => {
+        alert('Failed to copy: ', err);
+      });
+    }
+    
+    // Share functionality
+    function sharePage() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Khushabu ji ke liye Romantic Love Letter',
+          text: 'Check out this beautiful love letter for Khushabu ji',
+          url: window.location.href
+        }).then(() => {
+          console.log('Thanks for sharing!');
+        })
+        .catch(console.error);
+      } else {
+        alert('Web Share API not supported in your browser. You can manually copy the URL to share.');
+      }
+    }
+    
+    // Create floating hearts
+    function createHearts() {
+      const floaters = document.querySelector('.floaters');
+      const colors = ['rgba(255,77,109,.65)', 'rgba(255,209,102,.55)', 'rgba(167, 139, 250, 0.5)'];
+      
+      for (let i = 0; i < 12; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        
+        const size = Math.random() * 30 + 20;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const left = Math.random() * 100;
+        const duration = Math.random() * 10 + 8;
+        const delay = Math.random() * 5;
+        
+        heart.style.left = `${left}%`;
+        heart.style.bottom = `${-size}px`;
+        heart.style.animationDuration = `${duration}s`;
+        heart.style.animationDelay = `${delay}s`;
+        
+        heart.innerHTML = `
+          <svg viewBox="0 0 64 64" width="${size}" height="${size}" fill="none">
+            <path d="M32 58s-7.7-6.7-14.1-12.9C11 38.2 6 33.2 6 26.8 6 20.4 11.2 15 17.7 15c4.6 0 8 2.7 10.3 6 2.3-3.3 5.7-6 10.3-6C45.8 15 51 20.4 51 26.8c0 6.4-5 11.4-11.9 18.3C39.7 51.3 32 58 32 58z" fill="${color}"/>
+          </svg>
+        `;
+        
+        floaters.appendChild(heart);
+      }
+    }
+    
+    // Create background particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const count = 20;
+      
+      for (let i = 0; i < count; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        const size = Math.random() * 10 + 2;
+        const posX = Math.random() * 100;
+        const posY = Math.random() * 100;
+        const duration = Math.random() * 30 + 10;
+        const delay = Math.random() * 5;
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${posX}vw`;
+        particle.style.top = `${posY}vh`;
+        particle.style.animationDuration = `${duration}s`;
+        particle.style.animationDelay = `${delay}s`;
+        
+        container.appendChild(particle);
+      }
+    }
+    
+    // Create sparkle effect
+    function createSparkles(element) {
+      const rect = element.getBoundingClientRect();
+      const count = 8;
+      
+      for (let i = 0; i < count; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        
+        const size = Math.random() * 6 + 4;
+        const startX = rect.left + rect.width/2;
+        const startY = rect.top + rect.height/2;
+        
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 50 + 30;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        
+        sparkle.style.width = `${size}px`;
+        sparkle.style.height = `${size}px`;
+        sparkle.style.left = `${startX}px`;
+        sparkle.style.top = `${startY}px`;
+        sparkle.style.setProperty('--tx', `${tx}px`);
+        sparkle.style.setProperty('--ty', `${ty}px`);
+        
+        document.body.appendChild(sparkle);
+        
+        // Remove sparkle after animation completes
+        setTimeout(() => {
+          sparkle.remove();
+        }, 1000);
+      }
+    }
+    
+    // Zoom image function
+    function zoomImage(element) {
+      element.classList.toggle('zoomed');
+    }
+    
+    // Initialize everything when page loads
+    window.addEventListener('DOMContentLoaded', () => {
+      createHearts();
+      createParticles();
+      
+      // Add click effect to buttons
+      document.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', function() {
+          createSparkles(this);
+        });
+      });
+    });
+    
+    window.copyText = copyText;
+  </script>
+</body>
+</html>
